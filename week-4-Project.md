@@ -28,29 +28,29 @@ Chinese kung fu keeps changing every second
   END IF  
 END    
     
-2/ Every 1 second, the background color switches between black and white  
-START    
-  startTime = GET current millis()      
-  isBlack = TRUE  // original background is black  
+2/ Determine whether the current number of seconds is odd or even    
+START  
+  currentSecond = GET current second()  
+    
+  // Determine whether the current number of seconds is odd or even 
+  IF currentSecond MOD 2 = 0 THEN  
+    PRINT "Current second: " + currentSecond + " (Even)"  
+  ELSE  
+    PRINT "Current second: " + currentSecond + " (Odd)"  
+  END IF  
+END     
+    
+3/ Convert the temperature from Fahrenheit to Celsius  
+  START
+  // 获取当前的华氏温度
+  fahrenheitTemp = GET current fahrenheit temperature
   
-  WHILE (TRUE)  // Infinite loop, continuous check time    
-    currentTime = GET current millis()   
-   
-    // Calculate the elapsed time  
-    elapsedTime = currentTime - startTime 
+  // 使用 map() 将华氏温度映射到摄氏温度范围
+  // 华氏温度 32°F 对应摄氏温度 0°C
+  // 华氏温度 212°F 对应摄氏温度 100°C
+  celsiusTemp = map(fahrenheitTemp, 32, 212, 0, 100)
   
-    // Switch the background color every 1 second  
-    IF elapsedTime >= 1000 THEN
-      IF isBlack == TRUE THEN   
-        SET background color to WHITE  // change background color to white  
-        isBlack = FALSE  // marked in white 
-      ELSE  
-        SET background color to BLACK  // change background color to black   
-        isBlack = TRUE  // marked in black    
-      END IF  
-   
-      startTime = currentTime  // Reset timer
-    END IF  
-  END WHILE  
-END  
+  // 打印摄氏温度
+  PRINT "Celsius Temperature: " + celsiusTemp
+END
   
