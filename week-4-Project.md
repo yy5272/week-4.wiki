@@ -42,15 +42,15 @@ END
     
 3/ Convert the temperature from Fahrenheit to Celsius  
   START
-  // 获取当前的华氏温度
+  // Gets the current temperature in Fahrenheit
   fahrenheitTemp = GET current fahrenheit temperature
   
-  // 使用 map() 将华氏温度映射到摄氏温度范围
-  // 华氏温度 32°F 对应摄氏温度 0°C
-  // 华氏温度 212°F 对应摄氏温度 100°C
-  celsiusTemp = map(fahrenheitTemp, 32, 212, 0, 100)
-  
-  // 打印摄氏温度
-  PRINT "Celsius Temperature: " + celsiusTemp
-END
+  // Use map() to map the Fahrenheit temperature to the Celsius range  
+  // The temperature 32°F corresponds to 0°C  
+  // The temperature 212°F corresponds to 100°C  
+  celsiusTemp = map(fahrenheitTemp, 32, 212, 0, 100)  
+    
+  // Print Celsius  
+  PRINT "Celsius Temperature: " + celsiusTemp  
+END  
   
