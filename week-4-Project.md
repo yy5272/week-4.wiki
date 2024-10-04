@@ -11,7 +11,8 @@ Chinese kung fu keeps changing every second
 3/ Tracking time by the change in the computer's battery charge during standby  
 
 **3 design sketches：**  
-1/ START  
+1/ Give a grade according to the score  
+  START  
   score = GET exam score  
   
   IF score >= 90 THEN  
@@ -25,4 +26,31 @@ Chinese kung fu keeps changing every second
   ELSE  
     PRINT "Grade: F"  
   END IF  
+END    
+    
+2/ Every 1 second, the background color switches between black and white  
+START    
+  startTime = GET current millis()      
+  isBlack = TRUE  // original background is black  
+  
+  WHILE (TRUE)  // Infinite loop, continuous check time    
+    currentTime = GET current millis()   
+   
+    // Calculate the elapsed time  
+    elapsedTime = currentTime - startTime 
+  
+    // Switch the background color every 1 second  
+    IF elapsedTime >= 1000 THEN
+      IF isBlack == TRUE THEN   
+        SET background color to WHITE  // change background color to white  
+        isBlack = FALSE  // marked in white 
+      ELSE  
+        SET background color to BLACK  // change background color to black   
+        isBlack = TRUE  // marked in black    
+      END IF  
+   
+      startTime = currentTime  // Reset timer
+    END IF  
+  END WHILE  
 END  
+  
