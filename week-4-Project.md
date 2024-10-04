@@ -10,4 +10,19 @@ Chinese kung fu keeps changing every second
 2/ Tracking time by the change in outdoor temperature throughout the day  
 3/ Tracking time by the change in the computer's battery charge during standby  
 
-**3 design sketches：**
+**3 design sketches：**  
+1/ START
+  score = GET exam score
+
+  IF score >= 90 THEN
+    PRINT "Grade: A"
+  ELSE IF score >= 80 THEN
+    PRINT "Grade: B"
+  ELSE IF score >= 70 THEN
+    PRINT "Grade: C"
+  ELSE IF score >= 60 THEN
+    PRINT "Grade: D"
+  ELSE
+    PRINT "Grade: F"
+  END IF
+END
